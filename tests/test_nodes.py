@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 
+import filmstills
 import httpx
 import pytest
 import torch
@@ -70,9 +71,16 @@ def api(monkeypatch, tmp_path):
     fake = FakeApi()
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", lambda self, request: fake(self, request))
     monkeypatch.setattr(nodes.folder_paths, "get_system_user_directory", lambda name: str(tmp_path / name))
-    monkeypatch.setenv("FILMSTILLS_API_KEY", "fs_test")
-    monkeypatch.delenv("FILMSTILLS_BASE_URL", raising=False)
+    monkeypatch.setenv("FILMSTILLS_API_KEY", "fs_from_environment")  # must never be used
+    save_key(tmp_path, "fs_test")
     return fake
+
+
+def save_key(tmp_path, text):
+    file = tmp_path / "filmstills" / "api_key.txt"
+    file.parent.mkdir(exist_ok=True)
+    file.write_text(text, encoding="utf-8")
+    return file
 
 
 BASE = {"pick": 1, "count": 1, "width": "960", "fit": "crop"}
@@ -96,18 +104,20 @@ def test_search_gives_an_image_and_its_data(api):
     }  # fmt: skip
     assert api.paths()[1] == f"/frames/{IDS[0]}/image"
     assert dict(api.requests[1].url.params) == {"w": "960"}
-    assert {request.headers["User-Agent"] for request in api.requests} == {"filmstills-comfyui/0.1.0"}
-    assert "Authorization" in api.requests[0].headers
+    assert {request.headers["User-Agent"] for request in api.requests} == {
+        f"filmstills-comfyui/{shots.__version__} filmstills-py/{filmstills.__version__}"
+    }
+    assert api.requests[0].headers["Authorization"] == "Bearer fs_test"
     assert "Authorization" not in api.requests[2].headers
 
 
-def test_nothing_is_asked_twice(api, monkeypatch):
+def test_nothing_is_asked_twice(api, tmp_path):
     search(count=2)
     assert len(api.requests) == 5  # the search, then a link and a file per image
-    monkeypatch.delenv("FILMSTILLS_API_KEY")
+    save_key(tmp_path, "")
     search(count=2)
     assert len(api.requests) == 5
-    monkeypatch.setenv("FILMSTILLS_API_KEY", "fs_test")
+    save_key(tmp_path, "fs_test")
     assert search(pick=2, count=2)[1].splitlines() == IDS[1:3]
     assert api.paths()[5:] == [f"/frames/{IDS[2]}/image", f"/d/{IDS[2]}/960.webp"]
 
@@ -162,15 +172,16 @@ def test_dialogue_skips_lines_without_a_shot(api):
     assert len(results.splitlines()) == 1
 
 
-def test_the_key_comes_from_the_file(api, monkeypatch, tmp_path):
-    monkeypatch.delenv("FILMSTILLS_API_KEY")
+def test_the_key_comes_only_from_the_file(api, tmp_path):
     file = tmp_path / "filmstills" / "api_key.txt"
+    file.unlink()
     with pytest.raises(RuntimeError, match=re.escape(str(file))):
         search()
-    file.write_text("\ufefffs_from_file\n", encoding="utf-8")
+    assert not api.requests
+    save_key(tmp_path, "\ufefffs_from_file\n")
     search()
     assert api.requests[0].headers["Authorization"] == "Bearer fs_from_file"
-    file.write_text("ключ", encoding="utf-8")
+    save_key(tmp_path, "ключ")
     with pytest.raises(RuntimeError, match="characters"):
         search(query="other")
 
@@ -224,6 +235,11 @@ def test_the_package_is_consistent():
     assert project["version"] == shots.__version__
     assert project["dependencies"] == (ROOT / "requirements.txt").read_text().split()
     assert f"## {shots.__version__}" in (ROOT / "CHANGELOG.md").read_text()
+
+
+def test_the_registry_scan_has_nothing_to_flag():
+    for file in (ROOT / "__init__.py", ROOT / "nodes.py", ROOT / "shots.py"):
+        assert not re.search(r"environ|getenv|subprocess|\beval\(|\bexec\(", file.read_text()), file.name
 
 
 def test_example_workflows_use_our_nodes_as_they_are():

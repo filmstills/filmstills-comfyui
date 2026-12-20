@@ -22,10 +22,7 @@ ComfyUI 0.3.76 or newer. Restart ComfyUI after installing.
 
 ## API key
 
-Create a key at [filmstills.io/account/api](https://filmstills.io/account/api?utm_source=comfyui); the free plan includes the API. Then do one of these:
-
-- save the key as the only text in `ComfyUI/user/__filmstills/api_key.txt`. Run a node once without a key: it creates the folder, and the error shows the full path;
-- or set the `FILMSTILLS_API_KEY` environment variable before ComfyUI starts.
+Create a key at [filmstills.io/account/api](https://filmstills.io/account/api?utm_source=comfyui); the free plan includes the API. Then save the key as the only text in `ComfyUI/user/__filmstills/api_key.txt`. Run a node once without a key: it creates the folder, and the error shows the full path.
 
 The nodes have no field for the key on purpose: ComfyUI writes every field into the workflow file and into the images it saves, so the key would go out with them.
 

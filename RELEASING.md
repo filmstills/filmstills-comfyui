@@ -25,4 +25,4 @@ ruff check . && ruff format --check .
 PYTHONPATH=../ComfyUI pytest
 ```
 
-To try the nodes against another copy of the site, start ComfyUI with `FILMSTILLS_BASE_URL=http://localhost:8095/api/v1`.
+To try the nodes against another copy of the site, change `BASE_URL` in `shots.py` to its address, such as `http://localhost:8095/api/v1`, and do not commit that. The nodes read no environment variables on purpose: the security scan of the registry flags versions that do.

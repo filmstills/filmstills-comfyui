@@ -8,21 +8,20 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-import os
 import re
 import time
-import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-import httpx
 import numpy as np
 import torch
 from filmstills import APIError, AuthenticationError, Filmstills, FilmstillsError
 from PIL import Image, ImageOps
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
+
+BASE_URL = "https://filmstills.io/api/v1"
 
 Shot = dict[str, Any]
 
@@ -50,7 +49,7 @@ class Library:
         if "q" in params and len(params["q"]) < 2:
             raise RuntimeError("Write what to search for, at least 2 characters.")
 
-        key = json.dumps([base_url(), method, params], sort_keys=True, default=_digest)
+        key = json.dumps([BASE_URL, method, params], sort_keys=True, default=_digest)
         file = self._searches / f"{_digest(key.encode())}.json"
         if file.is_file() and time.time() - file.stat().st_mtime < SEARCHES_KEPT:
             return json.loads(file.read_text(encoding="utf-8"))
@@ -86,8 +85,9 @@ class Library:
 
     def _call(self, method: str, *args: Any, **params: Any) -> Any:
         if not self._api:
-            url = base_url()
-            self._api = Filmstills(api_key(self._folder), base_url=url, transport=_Transport(url))
+            self._api = Filmstills(
+                api_key(self._folder), base_url=BASE_URL, user_agent=f"filmstills-comfyui/{__version__}"
+            )
         try:
             return getattr(self._api, method)(*args, **params)
         except AuthenticationError:
@@ -100,35 +100,10 @@ class Library:
             raise RuntimeError(str(error)) from error
 
 
-class _Transport(httpx.HTTPTransport):
-    """Tells the API that the request comes from these nodes."""
-
-    def __init__(self, url: str) -> None:
-        # httpx ignores the proxy of the system once it is given a transport.
-        address = urlsplit(url)
-        proxy = urllib.request.getproxies().get(address.scheme)
-        if proxy and urllib.request.proxy_bypass(address.hostname or ""):
-            proxy = None
-        if proxy and "://" not in proxy:
-            proxy = f"http://{proxy}"
-        super().__init__(proxy=proxy)
-
-    def handle_request(self, request: httpx.Request) -> httpx.Response:
-        request.headers["User-Agent"] = f"filmstills-comfyui/{__version__}"
-        return super().handle_request(request)
-
-
-def base_url() -> str:
-    """Another address is only for developing these nodes."""
-    return os.environ.get("FILMSTILLS_BASE_URL") or "https://filmstills.io/api/v1"
-
-
 def api_key(folder: Path) -> str:
     """Never an input of a node: ComfyUI writes the inputs into workflow files and into the saved images."""
-    key = os.environ.get("FILMSTILLS_API_KEY", "").strip()
     file = folder / "api_key.txt"
-    if not key and file.is_file():
-        key = file.read_text(encoding="utf-8-sig", errors="replace").strip()
+    key = file.read_text(encoding="utf-8-sig", errors="replace").strip() if file.is_file() else ""
     if not key:
         folder.mkdir(parents=True, exist_ok=True)
         raise RuntimeError(f"No filmstills API key. {_where(folder)}")
@@ -139,8 +114,8 @@ def api_key(folder: Path) -> str:
 
 def _where(folder: Path) -> str:
     return (
-        "Create a key at https://filmstills.io/account/api and put it into the file "
-        f"{folder / 'api_key.txt'} or into the FILMSTILLS_API_KEY environment variable (then restart ComfyUI)."
+        "Create a key at https://filmstills.io/account/api and save it as the only text in the file "
+        f"{folder / 'api_key.txt'}."
     )
 
 

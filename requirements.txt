@@ -1,2 +1,1 @@
-filmstills>=0.1.0,<1
-httpx>=0.27,<1
+filmstills>=0.2.0,<1
