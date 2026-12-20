@@ -1,0 +1,36 @@
+[project]
+name = "filmstills-nodes"
+version = "0.1.0"
+description = "Reference images from real films: search film stills by description, by image or by a line of dialogue, and use them in image and video workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "filmstills", email = "dev@filmstills.io" }]
+keywords = ["film", "stills", "cinematography", "reference", "movie", "image search", "ip-adapter"]
+classifiers = ["Operating System :: OS Independent"]
+dependencies = ["filmstills>=0.1.0,<1", "httpx>=0.27,<1"] # the same as in requirements.txt
+
+[project.urls]
+Homepage = "https://filmstills.io/api"
+Repository = "https://github.com/filmstills/filmstills-comfyui"
+Documentation = "https://github.com/filmstills/filmstills-comfyui#readme"
+"Bug Tracker" = "https://github.com/filmstills/filmstills-comfyui/issues"
+
+[tool.comfy]
+PublisherId = "filmstills"
+DisplayName = "Film Stills"
+Icon = "https://raw.githubusercontent.com/filmstills/filmstills-comfyui/main/icon.png"
+requires-comfyui = ">=0.3.76"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = [".comfyui"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"] # the formatter keeps lines short
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

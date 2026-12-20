@@ -1,0 +1,8 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "filmstills for ComfyUI",
+  "description": "ComfyUI nodes for filmstills: search real film stills by description, image or line of dialogue and use them as reference images in workflows.",
+  "excludeFiles": ["CHANGELOG.md", "RELEASING.md"],
+  "url": "https://context7.com/filmstills/filmstills-comfyui",
+  "public_key": "pk_TpcQh6XhiUoDJ6mGY108m"
+}

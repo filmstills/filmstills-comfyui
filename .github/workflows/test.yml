@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "37 6 * * 1" # ComfyUI changes often
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        comfyui: [v0.3.76, master] # the oldest one we support and the newest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: Comfy-Org/ComfyUI
+          ref: ${{ matrix.comfyui }}
+          path: .comfyui
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r .comfyui/requirements.txt -r requirements.txt pytest ruff
+      - run: ruff check . && ruff format --check .
+      - run: pytest
+        env:
+          PYTHONPATH: .comfyui

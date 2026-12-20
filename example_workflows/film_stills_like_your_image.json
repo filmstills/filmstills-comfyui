@@ -1,0 +1,659 @@
+{
+  "id": "2291a45a-c006-4dbf-94c4-74c1829f8a69",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        320,
+        360
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Your image",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "FilmstillsImageSearch",
+      "pos": [
+        420,
+        60
+      ],
+      "size": [
+        360,
+        440
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "FilmstillsImageSearch",
+        "cnr_id": "filmstills-nodes"
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "pick",
+          "name": "pick",
+          "type": "INT",
+          "widget": {
+            "name": "pick"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "count",
+          "name": "count",
+          "type": "INT",
+          "widget": {
+            "name": "count"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "COMBO",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fit",
+          "name": "fit",
+          "type": "COMBO",
+          "widget": {
+            "name": "fit"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shot_size",
+          "name": "shot_size",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "shot_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "light",
+          "name": "light",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "light"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color",
+          "name": "color",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "second_color",
+          "name": "second_color",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "second_color"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "faces",
+          "name": "faces",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "faces"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect",
+          "name": "aspect",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "kind",
+          "name": "kind",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "kind"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "decade",
+          "name": "decade",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "decade"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "film",
+          "name": "film",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "film"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "shot_ids",
+          "name": "shot_ids",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "info",
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "results",
+          "name": "results",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        1,
+        1,
+        "960",
+        "crop",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        ""
+      ],
+      "widgets_values_named": {
+        "pick": 1,
+        "count": 1,
+        "width": "960",
+        "fit": "crop",
+        "shot_size": "any",
+        "light": "any",
+        "color": "any",
+        "second_color": "any",
+        "faces": "any",
+        "aspect": "any",
+        "kind": "any",
+        "decade": "any",
+        "film": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "FilmstillsSimilar",
+      "pos": [
+        840,
+        60
+      ],
+      "size": [
+        360,
+        460
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "FilmstillsSimilar",
+        "cnr_id": "filmstills-nodes"
+      },
+      "inputs": [
+        {
+          "localized_name": "shot",
+          "name": "shot",
+          "type": "STRING",
+          "widget": {
+            "name": "shot"
+          },
+          "link": 2
+        },
+        {
+          "localized_name": "pick",
+          "name": "pick",
+          "type": "INT",
+          "widget": {
+            "name": "pick"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "count",
+          "name": "count",
+          "type": "INT",
+          "widget": {
+            "name": "count"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "COMBO",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fit",
+          "name": "fit",
+          "type": "COMBO",
+          "widget": {
+            "name": "fit"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shot_size",
+          "name": "shot_size",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "shot_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "light",
+          "name": "light",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "light"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "color",
+          "name": "color",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "second_color",
+          "name": "second_color",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "second_color"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "faces",
+          "name": "faces",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "faces"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect",
+          "name": "aspect",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "kind",
+          "name": "kind",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "kind"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "decade",
+          "name": "decade",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "decade"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "film",
+          "name": "film",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "film"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "shot_ids",
+          "name": "shot_ids",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "info",
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "results",
+          "name": "results",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        2,
+        3,
+        "960",
+        "pad",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        "any",
+        ""
+      ],
+      "widgets_values_named": {
+        "shot": "",
+        "pick": 2,
+        "count": 3,
+        "width": "960",
+        "fit": "pad",
+        "shot_size": "any",
+        "light": "any",
+        "color": "any",
+        "second_color": "any",
+        "faces": "any",
+        "aspect": "any",
+        "kind": "any",
+        "decade": "any",
+        "film": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        420,
+        560
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "The closest shot"
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [
+        1260,
+        60
+      ],
+      "size": [
+        520,
+        480
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "More like it",
+      "widgets_values": [
+        "similar_film_stills"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "similar_film_stills"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "pos": [
+        1260,
+        610
+      ],
+      "size": [
+        520,
+        240
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "These shots",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      1,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      2,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      2,
+      6,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
