@@ -11,7 +11,7 @@ classifiers = ["Operating System :: OS Independent"]
 dependencies = ["filmstills>=0.1.0,<1", "httpx>=0.27,<1"] # the same as in requirements.txt
 
 [project.urls]
-Homepage = "https://filmstills.io/api"
+Homepage = "https://filmstills.io/integrations/comfyui"
 Repository = "https://github.com/filmstills/filmstills-comfyui"
 Documentation = "https://github.com/filmstills/filmstills-comfyui#readme"
 "Bug Tracker" = "https://github.com/filmstills/filmstills-comfyui/issues"

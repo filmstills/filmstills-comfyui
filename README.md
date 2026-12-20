@@ -1,6 +1,6 @@
 # filmstills for ComfyUI
 
-Reference images from real films inside your workflow: search [filmstills](https://filmstills.io/?utm_source=comfyui) by description, by image or by a line of dialogue, and pass the stills on as ordinary images, for example to IP-Adapter, ControlNet or an image editing model.
+Reference images from real films inside your workflow: search [filmstills](https://filmstills.io/integrations/comfyui?utm_source=comfyui) by description, by image or by a line of dialogue, and pass the stills on as ordinary images, for example to IP-Adapter, ControlNet or an image editing model.
 
 ## Install
 
