@@ -4,7 +4,7 @@ Reference images from real films inside your workflow: search [filmstills](https
 
 ## Install
 
-Find **Film Stills** in ComfyUI Manager, or:
+In ComfyUI, open **Extensions** (ComfyUI Manager), search for **Film Stills** and press **Install**. Or:
 
 ```bash
 comfy node install filmstills-nodes

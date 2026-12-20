@@ -33,4 +33,5 @@ ignore = ["E501"] # the formatter keeps lines short
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--import-mode=importlib"
+# Without confcutdir pytest imports __init__.py of the repository by itself, which only ComfyUI can do.
+addopts = "--import-mode=importlib --confcutdir=tests"
